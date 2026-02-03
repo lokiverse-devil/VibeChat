@@ -8,11 +8,11 @@ socket.on("message", (message) => {
 
     const messageElement = document.createElement('div');
     const nameElement = document.createElement('strong');
-
+    messageBox.scrollTop = messageBox.scrollHeight;
     if (chatType === "group") {
         if (message[0] == user) {
            
-            nameElement.textContent = message[0]; // user name
+            nameElement.textContent ="you"; // user name
             messageElement.textContent = `: ${message[2]}`;
             messageElement.classList.add('sent');
             messageElement.prepend(nameElement); // Prepend the name to the message
@@ -37,7 +37,7 @@ socket.on("message", (message) => {
             messageBox.appendChild(messageElement);
         }
         if (message[0] == user) {
-            nameElement.textContent = message[0]; // user name
+            nameElement.textContent = 'you'; // user name
             messageElement.textContent = `: ${message[2]}`;
             messageElement.classList.add('sent');
             messageElement.prepend(nameElement); // Prepend the name to the message

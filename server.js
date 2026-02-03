@@ -40,9 +40,10 @@ io.on("connection", (client) => {
         const prompt = `Convert the following text into a sequence of emojis that convey the same meaning: "${message[2]}"`;
         
         try {
-            const result = await model.generateContent(prompt);
-            console.log(result.response.text());
-            message[2] = result.response.text();
+        //commetn out this part to disable use of 
+           // const result = await model.generateContent(prompt);
+           // console.log(result.response.text());
+           // message[2] = result.response.text();
             console.log(message) // Adjust based on API response structure
             io.emit("message", message);
         } catch (err) {
@@ -57,6 +58,6 @@ app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "hack", "index.html"));
 });
 
-server.listen(9000 , `${getHostIp()}` ,() => {
-    console.log(`Server started at port http://${getHostIp()}:9000`);
+server.listen(4040 , `127.0.0.1` ,() => {
+    console.log(`Server started at port http://${getHostIp()}:4040`);
 });

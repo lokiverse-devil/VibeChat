@@ -12,7 +12,6 @@ document.getElementById('startChatBtn').addEventListener('click', function () {
         sessionStorage.setItem("user", user.toLowerCase());
         console.log(`${user} : ${receiver}`);
         window.location.href = 'main.html'; // Redirects to messenger page
-
     }
 });
 
@@ -29,6 +28,6 @@ document.getElementById('startGroupChatBtn').addEventListener('click', function 
         sessionStorage.setItem("chat","group");
         console.log(`${user} : ${receiver}`);
         window.location.href = 'main.html'; // Redirects to messenger page
-
+       
     }
 });
